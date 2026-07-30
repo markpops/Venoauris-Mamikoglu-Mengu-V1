@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07111f">
+  <title>VENOAURIS v2.2 — Dural Venous Outflow Neurotology Research Platform</title>
+  <style>
+    :root{
+      --bg:#06101c;--panel:#0d1b2c;--panel2:#11243a;--panel3:#081725;--line:#294967;
+      --text:#eef7ff;--muted:#a9bed2;--accent:#50c9ff;--accent2:#71ebc7;--ok:#76df9b;
+      --warn:#ffd06f;--danger:#ff817c;--violet:#b99cff;--shadow:0 18px 55px rgba(0,0,0,.30);
+      --radius:18px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:linear-gradient(180deg,#050d18,#0a1727 52%,#07111e);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.48}
+    button,input,select,textarea{font:inherit}
+    button{cursor:pointer}
+    .app{max-width:1240px;margin:0 auto;padding:18px}
+    .hero{background:radial-gradient(circle at 88% 10%,rgba(80,201,255,.18),transparent 33%),radial-gradient(circle at 4% 92%,rgba(113,235,199,.09),transparent 30%),linear-gradient(145deg,#0c1a2c,#10243a);border:1px solid var(--line);border-radius:26px;padding:26px;box-shadow:var(--shadow)}
+    .eyebrow{font-size:.76rem;letter-spacing:.15em;text-transform:uppercase;color:var(--accent2);font-weight:850}
+    h1{font-size:clamp(2.35rem,5.8vw,4.55rem);line-height:.95;margin:.38rem 0 .7rem;letter-spacing:-.04em}
+    .subtitle{font-size:clamp(1rem,2.1vw,1.25rem);color:var(--muted);max-width:930px}
+    .developers{margin-top:10px;font-weight:800;color:#dcefff}
+    .version-line{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+    .pill{display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border:1px solid #335978;border-radius:999px;background:#10283e;color:#d7efff;font-size:.78rem;font-weight:800}
+    .notice{margin-top:16px;padding:12px 14px;border:1px solid #665529;background:#211d12;border-radius:12px;color:#ffe7aa;font-size:.91rem}
+    .notice.red{border-color:#77404a;background:#29151b;color:#ffd7dc}
+    .toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0;align-items:center}
+    .btn{border:1px solid var(--line);background:#142840;color:var(--text);padding:11px 14px;border-radius:12px;font-weight:780;min-height:44px;transition:.15s transform,.15s filter}
+    .btn:hover{filter:brightness(1.12);transform:translateY(-1px)}
+    .btn:active{transform:translateY(0)}
+    .btn.primary{background:linear-gradient(135deg,#269dce,#286fba);border-color:#52bce9}
+    .btn.good{background:linear-gradient(135deg,#238d72,#26755f);border-color:#62d4b5}
+    .btn.warn{background:#543b12;border-color:#a77924;color:#ffe9b1}
+    .btn.danger{background:#4b1d29;border-color:#9b4257;color:#ffd5dd}
+    .btn.small{padding:8px 10px;min-height:36px;font-size:.86rem}
+    .btn.ghost{background:transparent}
+    .sound-toggle{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:.9rem}
+    .sound-toggle input{width:auto;min-height:auto;accent-color:var(--accent)}
+    .status-pill{display:inline-flex;align-items:center;padding:5px 9px;border-radius:999px;background:#19324a;border:1px solid #315676;color:#cfeaff;font-size:.8rem;font-weight:800}
+    .stepper{display:grid;grid-template-columns:repeat(10,minmax(122px,1fr));gap:8px;overflow-x:auto;padding:8px 0 14px;scrollbar-width:thin}
+    .step{white-space:nowrap;border:1px solid var(--line);background:#0d1b2b;color:var(--muted);padding:10px 12px;border-radius:12px;font-weight:760;min-height:44px}
+    .step.active{background:#153950;color:white;border-color:var(--accent);box-shadow:0 0 0 2px rgba(80,201,255,.12) inset}
+    .card{background:linear-gradient(160deg,var(--panel),#0b1727);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin:14px 0;box-shadow:0 12px 30px rgba(0,0,0,.16)}
+    .subcard{background:#081725;border:1px solid #27455f;border-radius:15px;padding:15px;margin-top:14px}
+    .section{display:none}.section.active{display:block}
+    h2{margin:0 0 6px;font-size:1.48rem}
+    h3{margin:20px 0 8px;font-size:1.06rem;color:#dcedff}
+    h4{margin:0 0 8px;font-size:.98rem}
+    .help{color:var(--muted);font-size:.91rem;margin-bottom:14px}
+    .mini{font-size:.78rem;color:var(--muted)}
+    .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:12px}
+    .col-12{grid-column:span 12}.col-9{grid-column:span 9}.col-8{grid-column:span 8}.col-6{grid-column:span 6}.col-4{grid-column:span 4}.col-3{grid-column:span 3}.col-2{grid-column:span 2}
+    label{display:block;color:#cfe3f4;font-size:.87rem;font-weight:750;margin-bottom:6px}
+    input,select,textarea{width:100%;background:#071421;color:var(--text);border:1px solid #31516f;border-radius:10px;padding:11px 12px;min-height:44px;outline:none}
+    input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(80,201,255,.12)}
+    input[type=range]{padding:0;border:0;box-shadow:none;accent-color:var(--accent)}
+    textarea{min-height:92px;resize:vertical}
+    .check-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+    .check{display:flex;gap:9px;align-items:flex-start;padding:10px;border:1px solid #2b4966;border-radius:11px;background:#081725;margin:0;color:#d7eaff;font-weight:680}
+    .check input{width:auto;min-height:auto;margin-top:3px;accent-color:var(--accent)}
+    .severity-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+    .score-box{background:#081725;border:1px solid #294967;border-radius:13px;padding:12px}
+    .range-row{display:grid;grid-template-columns:1fr 62px;gap:10px;align-items:center}
+    .range-value{text-align:center;font-size:1.1rem;font-weight:850;background:#10253a;border:1px solid #31516f;border-radius:9px;padding:8px}
+    .maneuver-table{display:grid;gap:9px}
+    .maneuver-row{display:grid;grid-template-columns:1.2fr .75fr .85fr .8fr 1fr;gap:8px;align-items:end;padding:10px;border:1px solid #294967;border-radius:12px;background:#081725}
+    .safety-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+    .safety-item{border:1px solid #294967;background:#081725;border-radius:12px;padding:11px;display:grid;grid-template-columns:1.2fr .8fr;gap:10px;align-items:center}
+    .two-pane{display:grid;grid-template-columns:minmax(360px,.95fr) minmax(420px,1.05fr);gap:16px;align-items:start}
+    .map-stack{position:sticky;top:10px}
+    .venous-map{background:radial-gradient(circle at 50% 37%,rgba(80,201,255,.08),transparent 45%),#061421;border:1px solid #2b4c69;border-radius:17px;padding:12px;min-height:520px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+    svg{width:100%;max-width:590px;height:auto;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+    .head-outline{fill:rgba(255,255,255,.015);stroke:#29425d;stroke-width:4;pointer-events:none}
+    .vessel{fill:none;stroke:#64788c;stroke-width:18;stroke-linecap:round;stroke-linejoin:round;opacity:.98;transition:.18s;cursor:pointer;outline:none;pointer-events:visibleStroke}
+    .vessel:hover,.vessel:focus{stroke:#71d9ff;filter:drop-shadow(0 0 8px rgba(113,217,255,.65))}
+    .vessel.status-normal{stroke:var(--ok)}
+    .vessel.status-abnormal{stroke:var(--danger)}
+    .vessel.status-indeterminate{stroke:var(--warn)}
+    .vessel.selected{stroke:var(--accent)!important;filter:drop-shadow(0 0 9px rgba(80,201,255,.85))}
+    .venous-label{fill:#deefff;font-size:12.5px;font-weight:760;pointer-events:none;paint-order:stroke;stroke:#061421;stroke-width:4px;stroke-linejoin:round}
+    .map-legend{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+    .legend{display:flex;align-items:center;gap:6px;font-size:.77rem;color:var(--muted)}
+    .dot{width:10px;height:10px;border-radius:50%;background:#64788c}.dot.normal{background:var(--ok)}.dot.abnormal{background:var(--danger)}.dot.indeterminate{background:var(--warn)}.dot.selected{background:var(--accent)}
+    .map-help{margin-top:10px;color:#c9e8ff;font-size:.86rem;background:#0b2032;border:1px solid #2b4c69;border-radius:11px;padding:10px}
+    .anatomy-editor{background:#081725;border:1px solid #2d506f;border-radius:16px;padding:16px;min-height:390px}
+    .editor-title{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:12px}
+    .editor-title strong{font-size:1.15rem}
+    .quick-actions{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0 14px}
+    .structure-list{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:14px}
+    .structure-chip{display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left;background:#0b1d2e;border:1px solid #294967;border-radius:11px;padding:9px 10px;color:#dcefff;min-height:42px}
+    .structure-chip.active{border-color:var(--accent);box-shadow:0 0 0 2px rgba(80,201,255,.1) inset}
+    .structure-chip .badge{font-size:.72rem;border-radius:999px;padding:3px 6px;background:#263d52;color:#d7e8f7;white-space:nowrap}
+    .structure-chip .badge.normal{background:#194833;color:#bff7d1}.structure-chip .badge.abnormal{background:#53252b;color:#ffd2d2}.structure-chip .badge.indeterminate{background:#4b3b18;color:#ffe7a5}
+    .dashboard{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+    .metric{background:#081725;border:1px solid #294967;border-radius:16px;padding:14px;min-height:150px}
+    .metric .value{font-size:2rem;font-weight:880;margin:8px 0 2px}
+    .bar{height:9px;background:#1a3148;border-radius:10px;overflow:hidden;margin-top:10px}.bar>span{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));width:0}
+    .phenotype{font-size:1.18rem;font-weight:880;color:#fff;margin-top:8px}
+    .contributors{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:10px}
+    .contrib{background:#081725;border:1px solid #294967;border-radius:11px;padding:10px;font-size:.87rem}
+    .contrib strong{color:#fff}
+    .report{white-space:pre-wrap;background:#05101b;border:1px solid #294967;border-radius:14px;padding:16px;min-height:340px;color:#e8f4ff}
+    .followup-card{background:#081725;border:1px solid #2b4c69;border-radius:15px;padding:15px;margin-top:12px}
+    .followup-head{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:12px}
+    .delta{font-weight:850}.delta.better{color:var(--ok)}.delta.worse{color:var(--danger)}.delta.same{color:var(--warn)}
+    .nav-row{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+    .footer{color:var(--muted);font-size:.84rem;padding:16px 2px 26px}
+    .hidden{display:none!important}
+    @media(max-width:980px){.two-pane{grid-template-columns:1fr}.map-stack{position:static}.dashboard{grid-template-columns:repeat(2,1fr)}.contributors{grid-template-columns:1fr}.col-2,.col-3,.col-4,.col-6,.col-8,.col-9{grid-column:span 12}.check-grid{grid-template-columns:repeat(2,1fr)}.severity-grid{grid-template-columns:repeat(2,1fr)}.maneuver-row{grid-template-columns:1fr 1fr}.safety-grid{grid-template-columns:1fr}}
+    @media(max-width:580px){.app{padding:10px}.hero{padding:20px}.check-grid,.severity-grid,.structure-list{grid-template-columns:1fr}.dashboard{grid-template-columns:1fr}.nav-row{flex-direction:column-reverse}.nav-row .btn{width:100%}.maneuver-row{grid-template-columns:1fr}.editor-title{flex-direction:column}.safety-item{grid-template-columns:1fr}}
+    @media print{body{background:white;color:black}.app{max-width:none}.hero,.stepper,.toolbar.topbar,.nav-row,.section:not(#section-10),.footer,.report-actions{display:none!important}.section#section-10{display:block!important}.card,.subcard,.metric,.report{border:0;box-shadow:none;background:white;color:black}.dashboard{grid-template-columns:repeat(2,1fr)}.metric{border:1px solid #bbb}.report{padding:0}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <header class="hero">
+    <div class="eyebrow">Clinical research prototype</div>
+    <h1>VENOAURIS</h1>
+    <div class="subtitle">Dural Venous Outflow Neurotology Research &amp; Longitudinal Assessment System</div>
+    <div class="developers">Developers: Mamikoglu &amp; Mengu (2026)</div>
+    <div class="version-line">
+      <span class="pill">Platform v2.0</span><span class="pill">Research Algorithm v0.2</span><span class="pill">Offline single-file HTML</span>
+    </div>
+    <div class="notice"><strong>Research-use decision support only.</strong> This tool does not diagnose IIH, dural venous outflow disease, vascular lesions, or determine treatment eligibility. Findings require clinical, radiologic, ophthalmologic, and hemodynamic correlation.</div>
+  </header>
+
+  <div class="toolbar topbar">
+    <button class="btn good" id="saveBtn">Save Locally</button>
+    <button class="btn" id="loadBtn">Load Saved</button>
+    <button class="btn danger" id="resetBtn">Reset</button>
+    <label class="sound-toggle"><input type="checkbox" id="soundToggle" checked> Interface sounds</label>
+    <span class="status-pill" id="saveStatus">Not saved</span>
+  </div>
+
+  <nav class="stepper" aria-label="Assessment steps">
+    <button class="step active" data-step="1">1. Patient</button>
+    <button class="step" data-step="2">2. Symptoms</button>
+    <button class="step" data-step="3">3. Maneuvers</button>
+    <button class="step" data-step="4">4. Safety Check</button>
+    <button class="step" data-step="5">5. Venous Map</button>
+    <button class="step" data-step="6">6. Imaging</button>
+    <button class="step" data-step="7">7. Hemodynamics</button>
+    <button class="step" data-step="8">8. IIH &amp; Research</button>
+    <button class="step" data-step="9">9. Follow-up</button>
+    <button class="step" data-step="10">10. Dashboard</button>
+  </nav>
+
+  <main>
+    <section class="section active" id="section-1">
+      <div class="card">
+        <h2>Patient and Study Profile</h2>
+        <div class="help">Use a coded identifier whenever possible. Data remain in this browser unless exported.</div>
+        <div class="grid">
+          <div class="col-4"><label>Patient code / initials</label><input id="patientCode" placeholder="e.g., VA-001"></div>
+          <div class="col-4"><label>Assessment date</label><input id="assessmentDate" type="date"></div>
+          <div class="col-4"><label>Clinician / researcher</label><input id="clinician" placeholder="Name or initials"></div>
+          <div class="col-3"><label>Study site</label><input id="studySite" placeholder="Site code"></div>
+          <div class="col-3"><label>Visit number</label><input id="visitNumber" type="number" min="1" value="1"></div>
+          <div class="col-3"><label>Age</label><input id="age" type="number" min="0" max="120"></div>
+          <div class="col-3"><label>Gender</label><select id="gender"><option value="">Select</option><option>Female</option><option>Male</option><option>Non-binary</option><option>Prefer not to say</option><option>Other</option></select></div>
+          <div class="col-3"><label>Height</label><input id="heightCm" type="number" min="50" max="250" placeholder="cm"></div>
+          <div class="col-3"><label>Weight</label><input id="weightKg" type="number" min="10" max="400" placeholder="kg"></div>
+          <div class="col-3"><label>BMI</label><input id="bmi" readonly placeholder="Auto-calculated"></div>
+          <div class="col-3"><label>Record status</label><select id="recordStatus"><option>Baseline</option><option>Follow-up</option><option>Retrospective abstraction</option></select></div>
+          <div class="col-12"><label>Existing diagnoses</label><input id="diagnoses" placeholder="Free-text clinical history"></div>
+          <div class="col-6"><label>Medication use</label><select id="medicationStatus"><option value="">Select</option><option>No current medications</option><option>Current medications documented</option><option>Unknown</option></select></div>
+          <div class="col-6"><label>Medication details</label><input id="medications" placeholder="List medications if applicable"></div>
+          <div class="col-12"><label>Previous relevant procedures or interventions</label><textarea id="priorProcedures" placeholder="Lumbar puncture, venous stenting, sinus surgery, bariatric surgery, etc."></textarea></div>
+        </div>
+        <div class="nav-row"><span></span><button class="btn primary next" data-next="2">Continue</button></div>
+      </div>
+    </section>
+
+    <section class="section" id="section-2">
+      <div class="card">
+        <h2>Symptoms, Severity, and Functional Impact</h2>
+        <div class="help">Document presence, laterality, timing, intensity, distress, and functional impact.</div>
+        <h3>Pulsatile tinnitus</h3>
+        <div class="grid">
+          <div class="col-3"><label>Present</label><select id="ptPresent"><option value="">Select</option><option>No</option><option>Yes</option><option>Unknown</option></select></div>
+          <div class="col-3"><label>Side</label><select id="ptSide"><option value="">Not applicable / unknown</option><option>Right</option><option>Left</option><option>Bilateral</option></select></div>
+          <div class="col-3"><label>Pattern</label><select id="ptPattern"><option value="">Select</option><option>Continuous</option><option>Intermittent</option><option>Variable</option></select></div>
+          <div class="col-3"><label>Duration since onset</label><input id="ptDuration" placeholder="e.g., 18 months"></div>
+        </div>
+        <div class="check-grid" style="margin-top:12px">
+          <label class="check"><input type="checkbox" id="ptPulseSync"> Pulse-synchronous</label>
+          <label class="check"><input type="checkbox" id="ptPosition"> Changes with head position</label>
+          <label class="check"><input type="checkbox" id="ptExercise"> Worsens with exercise or bending</label>
+          <label class="check"><input type="checkbox" id="ptSupine"> Worsens when lying down</label>
+          <label class="check"><input type="checkbox" id="ptObjective"> Objective bruit documented</label>
+          <label class="check"><input type="checkbox" id="ptSleep"> Interferes with sleep</label>
+        </div>
+        <div class="severity-grid" style="margin-top:12px">
+          <div class="score-box"><label>Pulsatile tinnitus loudness (0–10)</label><div class="range-row"><input id="ptLoudness" type="range" min="0" max="10" value="0"><div class="range-value" data-range-for="ptLoudness">0</div></div></div>
+          <div class="score-box"><label>Pulsatile tinnitus distress (0–10)</label><div class="range-row"><input id="ptDistress" type="range" min="0" max="10" value="0"><div class="range-value" data-range-for="ptDistress">0</div></div></div>
+          <div class="score-box"><label>Daily-life interference (0–10)</label><div class="range-row"><input id="lifeInterference" type="range" min="0" max="10" value="0"><div class="range-value" data-range-for="lifeInterference">0</div></div></div>
+          <div class="score-box"><label>Work / study interference (0–10)</label><div class="range-row"><input id="workInterference" type="range" min="0" max="10" value="0"><div class="range-value" data-range-for="workInterference">0</div></div></div>
+        </div>
+
+        <h3>Vestibular and otologic symptoms</h3>
+        <div class="check-grid">
+          <label class="check"><input type="checkbox" id="dizziness"> Dizziness</label>
+          <label class="check"><input type="checkbox" id="vertigo"> Episodic vertigo</label>
+          <label class="check"><input type="checkbox" id="disequilibrium"> Disequilibrium</label>
+          <label class="check"><input type="checkbox" id="motionSensitivity"> Motion sensitivity</label>
+          <label class="check"><input type="checkbox" id="visualMotion"> Visual motion sensitivity</label>
+          <label class="check"><input type="checkbox" id="positional"> Positional symptoms</label>
+          <label class="check"><input type="checkbox" id="earPressure"> Ear pressure / fullness</label>
+          <label class="check"><input type="checkbox" id="hearingFluctuation"> Hearing fluctuation</label>
+          <label class="check"><input type="checkbox" id="autophony"> Autophony</label>
+        </div>
+        <div class="severity-grid" style="margin-top:12px">
+          <div class="score-box"><label>Dizziness severity (0–10)</label><div class="range-row"><input id="dizzinessSeverity" type="range" min="0" max="10" value="0"><div class="range-value" data-range-for="dizzinessSeverity">0</div></div></div>
+          <div class="score-box"><label>Ear pressure severity (0–10)</label><div class="range-row"><input id="earPressureSeverity" type="range" min="0" max="10" value="0"><div class="range-value" data-range-for="earPressureSeverity">0</div></div></div>
+          <div class="score-box"><label>THI / TFI total score</label><input id="tinnitusQuestionnaireScore" type="number" min="0" placeholder="Enter total only"></div>
+          <div class="score-box"><label>DHI total score</label><input id="dhiScore" type="number" min="0" max="100" placeholder="0–100"></div>
+        </div>
+        <div class="grid" style="margin-top:12px">
+          <div class="col-4"><label>Primary otologic symptom side</label><select id="otoSide"><option value="">Unknown / none</option><option>Right</option><option>Left</option><option>Bilateral</option></select></div>
+          <div class="col-8"><label>Symptom notes</label><textarea id="symptomNotes"></textarea></div>
+        </div>
+
+        <h3>Headache and pressure-related features</h3>
+        <div class="check-grid">
+          <label class="check"><input type="checkbox" id="headache"> Headache</label>
+          <label class="check"><input type="checkbox" id="morningHeadache"> Morning-predominant headache</label>
+          <label class="check"><input type="checkbox" id="positionalHeadache"> Positional headache</label>
+          <label class="check"><input type="checkbox" id="valsalva"> Cough / Valsalva worsening</label>
+          <label class="check"><input type="checkbox" id="retroOrbital"> Retro-orbital pressure</label>
+          <label class="check"><input type="checkbox" id="neckPressure"> Neck pressure</label>
+          <label class="check"><input type="checkbox" id="tvo"> Transient visual obscurations</label>
+          <label class="check"><input type="checkbox" id="diplopia"> Diplopia</label>
+          <label class="check"><input type="checkbox" id="nausea"> Nausea</label>
+          <label class="check"><input type="checkbox" id="photophobia"> Photophobia</label>
+          <label class="check"><input type="checkbox" id="phonophobia"> Phonophobia</label>
+          <label class="check"><input type="checkbox" id="migraineHistory"> Migraine history / phenotype</label>
+        </div>
+        <div class="grid" style="margin-top:12px">
+          <div class="col-4"><label>Headache frequency</label><input id="headacheFrequency" placeholder="e.g., 12 days/month"></div>
+          <div class="col-4"><label>Headache severity (0–10)</label><input id="headacheSeverity" type="number" min="0" max="10"></div>
+          <div class="col-4"><label>Headache duration</label><input id="headacheDuration" placeholder="Typical duration"></div>
+          <div class="col-12"><label>Pressure/headache notes</label><textarea id="pressureNotes"></textarea></div>
+        </div>
+        <div class="nav-row"><button class="btn prev" data-prev="1">Back</button><button class="btn primary next" data-next="3">Continue</button></div>
+      </div>
+    </section>
+
+    <section class="section" id="section-3">
+      <div class="card">
+        <h2>Structured Dynamic Venous Maneuvers</h2>
+        <div class="help">Document only maneuvers performed or observed in an appropriate clinical setting.</div>
+        <div class="notice red"><strong>Safety:</strong> Do not instruct patients to perform prolonged or forceful neck compression. Record only gentle, clinician-supervised or historically observed modulation.</div>
+        <div class="maneuver-table" id="maneuverTable"></div>
+        <div class="grid" style="margin-top:14px">
+          <div class="col-12"><label>Maneuver notes</label><textarea id="maneuverNotes" placeholder="Describe reproducibility, duration, side-specific response, or limitations."></textarea></div>
+        </div>
+        <div class="nav-row"><button class="btn prev" data-prev="2">Back</button><button class="btn primary next" data-next="4">Continue</button></div>
+      </div>
+    </section>
+
+    <section class="section" id="section-4">
+      <div class="card">
+        <h2>Alternative Causes and Safety Check</h2>
+        <div class="help">This section reduces premature attribution of symptoms to a venous mechanism and documents the breadth of the work-up.</div>
+        <div class="safety-grid" id="safetyGrid"></div>
+        <div class="grid" style="margin-top:14px">
+          <div class="col-4"><label>Overall alternative-cause review</label><select id="alternativeReview"><option value="">Select</option><option>Not assessed</option><option>Incomplete</option><option>No alternative cause identified</option><option>Alternative cause remains possible</option><option>Alternative cause identified</option></select></div>
+          <div class="col-4"><label>Urgent vascular concern</label><select id="urgentVascularConcern"><option value="">Select</option><option>No documented urgent concern</option><option>Concern raised — specialist review required</option><option>Unknown</option></select></div>
+          <div class="col-4"><label>Primary competing explanation</label><input id="competingExplanation" placeholder="If applicable"></div>
+          <div class="col-12"><label>Safety / alternative-cause notes</label><textarea id="safetyNotes"></textarea></div>
+        </div>
+        <div class="nav-row"><button class="btn prev" data-prev="3">Back</button><button class="btn primary next" data-next="5">Continue</button></div>
+      </div>
+    </section>
+
+    <section class="section" id="section-5">
+      <div class="card">
+        <h2>Interactive Venous Anatomy Map</h2>
+        <div class="help">Tap or click a vessel to select it. Then use the editor to document morphology, mechanism, severity, positional behavior, and notes. Vessel colors update immediately.</div>
+        <div class="two-pane">
+          <div class="map-stack">
+            <div class="venous-map">
+              <svg viewBox="0 0 620 650" role="img" aria-label="Interactive schematic dural venous outflow map">
+                <path class="head-outline" d="M310 35 C160 35 95 150 108 280 C116 367 164 408 178 482 C190 545 231 604 310 620 C389 604 430 545 442 482 C456 408 504 367 512 280 C525 150 460 35 310 35 Z"/>
+                <path class="vessel" id="svg-sss" tabindex="0" data-structure="sss" d="M310 75 C310 145 310 210 310 280"/>
+                <path class="vessel" id="svg-straight" tabindex="0" data-structure="straight" d="M310 215 C310 250 310 280 310 315"/>
+                <path class="vessel" id="svg-rtrans" tabindex="0" data-structure="rtrans" d="M310 315 C366 310 420 305 478 330"/>
+                <path class="vessel" id="svg-ltrans" tabindex="0" data-structure="ltrans" d="M310 315 C254 310 200 305 142 330"/>
+                <path class="vessel" id="svg-rsig" tabindex="0" data-structure="rsig" d="M478 330 C510 360 512 410 478 442"/>
+                <path class="vessel" id="svg-lsig" tabindex="0" data-structure="lsig" d="M142 330 C110 360 108 410 142 442"/>
+                <path class="vessel" id="svg-rbulb" tabindex="0" data-structure="rbulb" d="M478 442 C469 463 463 480 458 495"/>
+                <path class="vessel" id="svg-lbulb" tabindex="0" data-structure="lbulb" d="M142 442 C151 463 157 480 162 495"/>
+                <path class="vessel" id="svg-rijv" tabindex="0" data-structure="rijv" d="M458 495 C450 535 448 566 448 610"/>
+                <path class="vessel" id="svg-lijv" tabindex="0" data-structure="lijv" d="M162 495 C170 535 172 566 172 610"/>
+                <path class="vessel" id="svg-occipital" tabindex="0" data-structure="occipital" d="M310 315 C310 380 310 430 310 500"/>
+                <path class="vessel" id="svg-collateral" tabindex="0" data-structure="collateral" d="M310 420 C270 455 230 470 180 485 M310 420 C350 455 390 470 440 485" style="stroke-width:10"/>
+                <text class="venous-label" x="329" y="135">Superior sagittal sinus</text>
+                <text class="venous-label" x="330" y="263">Straight sinus / torcular</text>
+                <text class="venous-label" x="390" y="292">Right transverse</text>
+                <text class="venous-label" x="42" y="292">Left transverse</text>
+                <text class="venous-label" x="485" y="385">R sigmoid</text>
+                <text class="venous-label" x="50" y="385">L sigmoid</text>
+                <text class="venous-label" x="474" y="475">R bulb</text>
+                <text class="venous-label" x="85" y="475">L bulb</text>
+                <text class="venous-label" x="462" y="575">R IJV</text>
+                <text class="venous-label" x="104" y="575">L IJV</text>
+                <text class="venous-label" x="325" y="455">Occipital</text>
+                <text class="venous-label" x="220" y="510">Collateral / emissary pathways</text>
+              </svg>
+            </div>
+            <div class="map-legend">
+              <span class="legend"><span class="dot"></span>Not assessed</span>
+              <span class="legend"><span class="dot normal"></span>Normal</span>
+              <span class="legend"><span class="dot indeterminate"></span>Indeterminate</span>
+              <span class="legend"><span class="dot abnormal"></span>Abnormal</span>
+              <span class="legend"><span class="dot selected"></span>Selected</span>
+            </div>
+            <div class="map-help" id="mapHelp">Tap or click a vessel on the diagram, or choose a structure from the list.</div>
+          </div>
+
+          <div>
+            <div class="grid" style="margin-bottom:12px">
+              <div class="col-4"><label>Venous dominance</label><select id="venousDominance"><option value="">Select</option><option>Right dominant</option><option>Left dominant</option><option>Co-dominant</option><option>Indeterminate</option></select></div>
+              <div class="col-8"><label>Global venous anatomy notes</label><input id="venousNotes" placeholder="Collateral pathways, unusual anatomy, etc."></div>
+            </div>
+            <div class="anatomy-editor" id="anatomyEditor">
+              <div class="editor-title"><div><div class="mini">Selected structure</div><strong id="editorStructureName">Superior sagittal sinus</strong></div><span class="pill" id="editorStatusPill">Not assessed</span></div>
+              <div class="quick-actions">
+                <button class="btn small ghost" data-quick-anatomy="Not assessed">Not assessed</button>
+                <button class="btn small good" data-quick-anatomy="Normal">Mark normal</button>
+                <button class="btn small warn" data-quick-anatomy="Indeterminate">Indeterminate</button>
+                <button class="btn small danger" data-quick-anatomy="Abnormal">Mark abnormal</button>
+              </div>
+              <div class="grid">
+                <div class="col-4"><label>Assessment state</label><select id="anatState"><option>Not assessed</option><option>Normal</option><option>Indeterminate</option><option>Abnormal</option></select></div>
+                <div class="col-4"><label>Side</label><select id="anatSide"><option>Midline</option><option>Right</option><option>Left</option><option>Bilateral</option><option>Unknown</option></select></div>
+                <div class="col-4"><label>Severity</label><select id="anatSeverity"><option>Not applicable</option><option>Mild</option><option>Moderate</option><option>Severe</option><option>Indeterminate</option></select></div>
+                <div class="col-6"><label>Primary morphology</label><select id="anatMorphology"><option>Not assessed</option><option>Normal caliber</option><option>Hypoplastic</option><option>Aplastic</option><option>Focal stenosis</option><option>Long-segment stenosis</option><option>Diverticulum</option><option>Dehiscence</option><option>High-riding jugular bulb</option><option>Jugular narrowing</option><option>Collateralization</option><option>Other abnormality</option></select></div>
+                <div class="col-6"><label>Likely mechanism</label><select id="anatMechanism"><option>Not assessed</option><option>Intrinsic stenosis</option><option>Extrinsic compression</option><option>Arachnoid granulation-related narrowing</option><option>Developmental hypoplasia / asymmetry</option><option>Flow-gap artifact suspected</option><option>Dynamic jugular compression</option><option>Styloid–C1 related compression</option><option>Indeterminate mechanism</option><option>Other</option></select></div>
+                <div class="col-4"><label>Segment</label><select id="anatSegment"><option>Not specified</option><option>Proximal</option><option>Mid</option><option>Distal</option><option>Multiple segments</option></select></div>
+                <div class="col-4"><label>Behavior</label><select id="anatBehavior"><option>Not assessed</option><option>Fixed</option><option>Positional / dynamic</option><option>Mixed</option><option>Indeterminate</option></select></div>
+                <div class="col-4"><label>Collateral response</label><select id="anatCollateral"><option>Not assessed</option><option>Absent</option><option>Present</option><option>Prominent</option><option>Indeterminate</option></select></div>
+                <div class="col-12"><label>Structure-specific notes</label><textarea id="anatNotes"></textarea></div>
+              </div>
+            </div>
+            <div class="structure-list" id="structureList"></div>
+          </div>
+        </div>
+        <div class="nav-row"><button class="btn prev" data-prev="4">Back</button><button class="btn primary next" data-next="6">Continue</button></div>
+      </div>
+    </section>
+
+    <section class="section" id="section-6">
+      <div class="card">
+        <h2>Imaging Evidence and Stenosis Characterization</h2>
+        <div class="check-grid">
+          <label class="check"><input type="checkbox" id="imgMRI"> MRI</label>
+          <label class="check"><input type="checkbox" id="imgMRV"> MRV</label>
+          <label class="check"><input type="checkbox" id="imgCTV"> CTV</label>
+          <label class="check"><input type="checkbox" id="imgCTA"> CTA</label>
+          <label class="check"><input type="checkbox" id="imgTBCT"> Temporal bone CT</label>
+          <label class="check"><input type="checkbox" id="imgCath"> Catheter venography</label>
+          <label class="check"><input type="checkbox" id="imgFlow"> Quantitative flow imaging</label>
+          <label class="check"><input type="checkbox" id="imgOther"> Other imaging</label>
+        </div>
+        <div class="grid" style="margin-top:12px">
+          <div class="col-3"><label>Imaging date</label><input id="imagingDate" type="date"></div>
+          <div class="col-3"><label>Image review status</label><select id="imageReview"><option value="">Select</option><option>Images directly reviewed</option><option>Report reviewed only</option><option>Images and report reviewed</option><option>Not available</option></select></div>
+          <div class="col-3"><label>Overall venous evidence</label><select id="imagingEvidence"><option value="">Select</option><option value="None">No venous abnormality documented</option><option value="Possible">Possible / equivocal abnormality</option><option value="Probable">Probable structural abnormality</option><option value="Definite">Definite structural abnormality</option></select></div>
+          <div class="col-3"><label>Primary abnormality side</label><select id="imagingSide"><option value="">Unknown / none</option><option>Right</option><option>Left</option><option>Bilateral</option><option>Midline</option></select></div>
+          <div class="col-3"><label>Reported stenosis (%)</label><input id="stenosisPercent" type="number" min="0" max="100"></div>
+          <div class="col-3"><label>Stenosis distribution</label><select id="stenosisDistribution"><option value="">Select</option><option>Unilateral</option><option>Bilateral</option><option>Multifocal</option><option>Not applicable</option><option>Indeterminate</option></select></div>
+          <div class="col-3"><label>Contralateral hypoplasia</label><select id="contralateralHypoplasia"><option value="">Select</option><option>Absent</option><option>Present</option><option>Indeterminate</option><option>Not applicable</option></select></div>
+          <div class="col-3"><label>Collateralization on imaging</label><select id="imagingCollateralization"><option value="">Select</option><option>Absent</option><option>Present</option><option>Prominent</option><option>Indeterminate</option></select></div>
+          <div class="col-6"><label>Primary mechanism summary</label><select id="primaryMechanism"><option value="">Select</option><option>Intrinsic stenosis</option><option>Extrinsic compression</option><option>Arachnoid granulation-related narrowing</option><option>Developmental hypoplasia / asymmetry</option><option>Dynamic jugular compression</option><option>Styloid–C1 related compression</option><option>Flow-gap artifact suspected</option><option>Mixed</option><option>Indeterminate</option><option>Not applicable</option></select></div>
+          <div class="col-6"><label>Image availability</label><select id="imageAvailability"><option value="">Select</option><option>Images available in study archive</option><option>External images available</option><option>Report only</option><option>Unavailable</option></select></div>
+          <div class="col-12"><label>Radiology report wording</label><textarea id="radiologyWording"></textarea></div>
+          <div class="col-12"><label>Clinician interpretation</label><textarea id="clinicianImagingInterpretation"></textarea></div>
+        </div>
+        <div class="nav-row"><button class="btn prev" data-prev="5">Back</button><button class="btn primary next" data-next="7">Continue</button></div>
+      </div>
+    </section>
+
+    <section class="section" id="section-7">
+      <div class="card">
+        <h2>Hemodynamic Assessment</h2>
+        <div class="grid">
+          <div class="col-3"><label>Venous manometry performed</label><select id="manometry"><option value="">Select</option><option>No</option><option>Yes</option><option>Unknown</option></select></div>
+          <div class="col-3"><label>Measurement conditions</label><select id="measurementCondition"><option value="">Select</option><option>Awake</option><option>Sedated</option><option>General anesthesia</option><option>Unknown</option></select></div>
+          <div class="col-3"><label>Timing</label><select id="measurementTiming"><option value="">Select</option><option>Pre-intervention</option><option>Post-intervention</option><option>Both</option><option>Not applicable</option></select></div>
+          <div class="col-3"><label>Evidence grade</label><select id="hemoEvidence"><option value="0">Not assessed</option><option value="1">Imaging evidence only</option><option value="2">Flow evidence available</option><option value="3">Manometric evidence available</option><option value="4">Pre/post-intervention evidence available</option></select></div>
+          <div class="col-3"><label>Proximal pressure (mmHg)</label><input id="proximalPressure" type="number" step="0.1"></div>
+          <div class="col-3"><label>Distal pressure (mmHg)</label><input id="distalPressure" type="number" step="0.1"></div>
+          <div class="col-3"><label>Trans-stenotic gradient</label><input id="gradient" readonly placeholder="Auto-calculated"></div>
+          <div class="col-3"><label>Gradient source</label><select id="gradientSource"><option value="">Select</option><option>Directly entered pressures</option><option>Reported value</option><option>Not available</option></select></div>
+          <div class="col-6"><label>Flow velocity / quantitative flow</label><input id="flowData" placeholder="Optional"></div>
+          <div class="col-6"><label>Flow laterality / dominance</label><input id="flowLaterality" placeholder="Optional"></div>
+          <div class="col-12"><label>Hemodynamic notes</label><textarea id="hemoNotes"></textarea></div>
+        </div>
+        <div class="notice">No pressure-gradient value in this prototype is treated as an automatic treatment threshold.</div>
+        <div class="nav-row"><button class="btn prev" data-prev="6">Back</button><button class="btn primary next" data-next="8">Continue</button></div>
+      </div>
+    </section>
+
+    <section class="section" id="section-8">
+      <div class="card">
+        <h2>IIH Characterization, Ophthalmology, and Exploratory Research</h2>
+        <h3>IIH and neuro-ophthalmologic characterization</h3>
+        <div class="grid">
+          <div class="col-3"><label>Papilledema</label><select id="papilledema"><option value="">Select</option><option>Absent</option><option>Present</option><option>Unknown</option></select></div>
+          <div class="col-3"><label>Papilledema grade</label><input id="papilledemaGrade" placeholder="If documented"></div>
+          <div class="col-3"><label>Fundus examination date</label><input id="fundusDate" type="date"></div>
+          <div class="col-3"><label>Neuro-ophthalmology review</label><select id="neuroOphReview"><option value="">Select</option><option>Completed</option><option>Pending</option><option>Not performed</option><option>Unknown</option></select></div>
+          <div class="col-3"><label>OCT RNFL</label><select id="octRnfl"><option value="">Select</option><option>Normal</option><option>Abnormal</option><option>Not performed</option><option>Unknown</option></select></div>
+          <div class="col-3"><label>Visual field test</label><select id="visualField"><option value="">Select</option><option>Normal</option><option>Abnormal</option><option>Not performed</option><option>Unknown</option></select></div>
+          <div class="col-3"><label>Visual acuity</label><input id="visualAcuity" placeholder="Optional"></div>
+          <div class="col-3"><label>Abducens nerve palsy</label><select id="abducens"><option value="">Select</option><option>Absent</option><option>Present</option><option>Unknown</option></select></div>
+          <div class="col-3"><label>Lumbar puncture performed</label><select id="lpPerformed"><option value="">Select</option><option>No</option><option>Yes</option><option>Unknown</option></select></div>
+          <div class="col-3"><label>Opening pressure (cm H₂O)</label><input id="openingPressure" type="number" step="0.1"></div>
+          <div class="col-3"><label>CSF composition</label><select id="csfComposition"><option value="">Select</option><option>Normal</option><option>Abnormal</option><option>Unknown</option></select></div>
+          <div class="col-3"><label>Clinician-documented IIH status</label><select id="iihStatus"><option value="">Select</option><option>Incomplete assessment</option><option>Meets documented IIH criteria</option><option>Does not meet documented IIH criteria</option><option>IIH without papilledema requires specialist correlation</option></select></div>
+        </div>
+        <h3>Imaging features associated with raised intracranial pressure</h3>
+        <div class="check-grid">
+          <label class="check"><input type="checkbox" id="emptySella"> Empty / partially empty sella</label>
+          <label class="check"><input type="checkbox" id="onsDistension"> Optic nerve sheath distension</label>
+          <label class="check"><input type="checkbox" id="globeFlattening"> Posterior globe flattening</label>
+          <label class="check"><input type="checkbox" id="tssFeature"> Transverse sinus stenosis</label>
+        </div>
+        <h3>Exploratory glymphatic / lymphatic compensation hypothesis</h3>
+        <div class="help">Research variables only. The platform does not infer a proven compensatory “fuse” mechanism.</div>
+        <div class="check-grid">
+          <label class="check"><input type="checkbox" id="sinonasalHistory"> Relevant sinonasal history</label>
+          <label class="check"><input type="checkbox" id="nasalSurgery"> Prior nasal / skull-base surgery</label>
+          <label class="check"><input type="checkbox" id="olfactory"> Olfactory dysfunction</label>
+          <label class="check"><input type="checkbox" id="cribriformFinding"> Cribriform-region finding</label>
+          <label class="check"><input type="checkbox" id="cervicalLymphatic"> Cervical lymphatic imaging available</label>
+          <label class="check"><input type="checkbox" id="sleepFactor"> Sleep-related factor documented</label>
+        </div>
+        <div class="grid" style="margin-top:12px"><div class="col-12"><label>Exploratory research notes</label><textarea id="researchNotes"></textarea></div></div>
+        <div class="nav-row"><button class="btn prev" data-prev="7">Back</button><button class="btn primary next" data-next="9">Continue</button></div>
+      </div>
+    </section>
+
+    <section class="section" id="section-9">
+      <div class="card">
+        <h2>Longitudinal Follow-up Module</h2>
+        <div class="help">Add one or more visits to relate symptom change to medical management, procedures, imaging, or hemodynamic change.</div>
+        <div class="subcard">
+          <h4>Baseline reference values</h4>
+          <div class="grid">
+            <div class="col-3"><label>PT loudness</label><input id="baselinePtDisplay" readonly></div>
+            <div class="col-3"><label>PT distress</label><input id="baselineDistressDisplay" readonly></div>
+            <div class="col-3"><label>Dizziness severity</label><input id="baselineDizzinessDisplay" readonly></div>
+            <div class="col-3"><label>Ear pressure severity</label><input id="baselineEarPressureDisplay" readonly></div>
+          </div>
+        </div>
+        <div id="followupContainer"></div>
+        <div class="toolbar"><button class="btn good" id="addFollowupBtn">Add Follow-up Visit</button></div>
+        <div class="nav-row"><button class="btn prev" data-prev="8">Back</button><button class="btn primary next" data-next="10">Generate Dashboard</button></div>
+      </div>
+    </section>
+
+    <section class="section" id="section-10">
+      <div class="card">
+        <h2>Integrative Research Dashboard</h2>
+        <div class="help"><strong>Research Algorithm v0.2.</strong> Scores are provisional organizational indices, not probabilities of disease and not clinically validated treatment thresholds.</div>
+        <div class="dashboard">
+          <div class="metric"><div class="mini">Provisional Venous Structural Index</div><div class="value" id="structuralValue">0/100</div><div id="structuralText">No documented burden</div><div class="bar"><span id="structuralBar"></span></div></div>
+          <div class="metric"><div class="mini">Provisional Symptom–Anatomy Concordance</div><div class="value" id="concordanceValue">0/100</div><div id="concordanceText">Not established</div><div class="bar"><span id="concordanceBar"></span></div></div>
+          <div class="metric"><div class="mini">Hemodynamic Evidence Grade</div><div class="value" id="hemoValue">0/4</div><div id="hemoText">Not assessed</div><div class="bar"><span id="hemoBar"></span></div></div>
+          <div class="metric"><div class="mini">IIH Characterization</div><div class="value" id="iihValue">—</div><div id="iihText">Incomplete assessment</div></div>
+          <div class="metric"><div class="mini">Data Completeness</div><div class="value" id="completeValue">0%</div><div id="completeText">Limited</div><div class="bar"><span id="completeBar"></span></div></div>
+        </div>
+        <div class="subcard">
+          <div class="mini">Research phenotype</div>
+          <div class="phenotype" id="phenotype">Phenotype withheld — essential data missing</div>
+          <div id="phenotypeExplanation" class="help" style="margin-top:7px"></div>
+        </div>
+        <h3>Transparent score contributors</h3>
+        <div class="contributors" id="contributors"></div>
+        <h3>Generated Research Report</h3>
+        <div class="report" id="report"></div>
+        <div class="toolbar report-actions">
+          <button class="btn good" id="copyBtn">Copy Text</button>
+          <button class="btn" id="printBtn">Print / PDF</button>
+          <button class="btn" id="shareBtn">Native Share</button>
+          <button class="btn" id="emailBtn">Email</button>
+          <button class="btn" id="smsBtn">SMS / iMessage</button>
+          <button class="btn" id="whatsappBtn">WhatsApp</button>
+          <button class="btn" id="jsonBtn">Export JSON</button>
+          <button class="btn" id="csvBtn">Export Analysis CSV</button>
+          <button class="btn" id="dictionaryBtn">Export Data Dictionary</button>
+        </div>
+        <div class="nav-row"><button class="btn prev" data-prev="9">Back</button><button class="btn primary" id="recalculateBtn">Recalculate</button></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="footer">VENOAURIS v2.0 prototype • Research Algorithm v0.2 • Local browser storage only • Avoid directly identifying information unless permitted by the institutional workflow.</div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+  const APP_VERSION='2.2';
+  const ALGORITHM_VERSION='0.2';
+  const STORAGE_KEY='VENOAURIS_v2';
+  const $=id=>document.getElementById(id);
+  const allStaticControls=()=>[...document.querySelectorAll('input[id],select[id],textarea[id]')].filter(el=>!el.id.startsWith('anat') && !el.closest('.followup-card'));
+
+  let audioCtx;
+  function clickSound(){
+    if(!$('soundToggle')?.checked) return;
+    try{
+      audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();
+      const t0=audioCtx.currentTime;
+      const master=audioCtx.createGain();
+      master.gain.setValueAtTime(0.0001,t0);
+      master.gain.exponentialRampToValueAtTime(0.18,t0+0.006);
+      master.gain.exponentialRampToValueAtTime(0.0001,t0+0.09);
+      master.connect(audioCtx.destination);
+
+      const osc1=audioCtx.createOscillator();
+      const gain1=audioCtx.createGain();
+      osc1.type='triangle';
+      osc1.frequency.setValueAtTime(1180,t0);
+      osc1.frequency.exponentialRampToValueAtTime(720,t0+0.05);
+      gain1.gain.setValueAtTime(0.9,t0);
+      gain1.gain.exponentialRampToValueAtTime(0.001,t0+0.06);
+      osc1.connect(gain1).connect(master);
+      osc1.start(t0);
+      osc1.stop(t0+0.065);
+
+      const osc2=audioCtx.createOscillator();
+      const gain2=audioCtx.createGain();
+      osc2.type='square';
+      osc2.frequency.setValueAtTime(1780,t0+0.012);
+      osc2.frequency.exponentialRampToValueAtTime(1240,t0+0.045);
+      gain2.gain.setValueAtTime(0.25,t0+0.012);
+      gain2.gain.exponentialRampToValueAtTime(0.001,t0+0.05);
+      osc2.connect(gain2).connect(master);
+      osc2.start(t0+0.012);
+      osc2.stop(t0+0.055);
+    }catch(_e){}
+  }
+  document.addEventListener('click',e=>{if(e.target.closest('button,.structure-chip')||e.target.matches('input[type=checkbox]'))clickSound();});
+
+  function dropdownOpenSound(){
+    if(!$('soundToggle')?.checked) return;
+    try{
+      audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();
+      const t=audioCtx.currentTime;
+      const gain=audioCtx.createGain();
+      const osc=audioCtx.createOscillator();
+      osc.type='sine';
+      osc.frequency.setValueAtTime(420,t);
+      osc.frequency.exponentialRampToValueAtTime(760,t+0.075);
+      gain.gain.setValueAtTime(0.0001,t);
+      gain.gain.exponentialRampToValueAtTime(0.14,t+0.008);
+      gain.gain.exponentialRampToValueAtTime(0.0001,t+0.09);
+      osc.connect(gain).connect(audioCtx.destination);
+      osc.start(t);osc.stop(t+0.095);
+    }catch(_e){}
+  }
+
+  function dropdownSelectSound(){
+    if(!$('soundToggle')?.checked) return;
+    try{
+      audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();
+      const t=audioCtx.currentTime;
+      const master=audioCtx.createGain();
+      master.gain.setValueAtTime(0.0001,t);
+      master.gain.exponentialRampToValueAtTime(0.16,t+0.006);
+      master.gain.exponentialRampToValueAtTime(0.0001,t+0.13);
+      master.connect(audioCtx.destination);
+      [840,1120].forEach((freq,index)=>{
+        const osc=audioCtx.createOscillator();
+        const gain=audioCtx.createGain();
+        const start=t+(index*0.045);
+        osc.type='triangle';
+        osc.frequency.setValueAtTime(freq,start);
+        gain.gain.setValueAtTime(0.75,start);
+        gain.gain.exponentialRampToValueAtTime(0.001,start+0.065);
+        osc.connect(gain).connect(master);
+        osc.start(start);osc.stop(start+0.07);
+      });
+    }catch(_e){}
+  }
+
+  let lastDropdownOpenAt=0;
+  document.addEventListener('pointerdown',e=>{
+    const select=e.target.closest('select');
+    if(!select) return;
+    const now=Date.now();
+    if(now-lastDropdownOpenAt<160) return;
+    lastDropdownOpenAt=now;
+    dropdownOpenSound();
+  },true);
+  document.addEventListener('keydown',e=>{
+    if(!e.target.matches('select')) return;
+    if(e.key==='Enter'||e.key===' '||e.key==='ArrowDown'||e.key==='ArrowUp'){
+      const now=Date.now();
+      if(now-lastDropdownOpenAt>=160){lastDropdownOpenAt=now;dropdownOpenSound();}
+    }
+  },true);
+  document.addEventListener('change',e=>{
+    if(e.target.matches('select')) dropdownSelectSound();
+  },true);
+
+  function gotoStep(n){
+    n=Number(n);document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));document.querySelectorAll('.step').forEach(s=>s.classList.remove('active'));
+    $('section-'+n).classList.add('active');document.querySelector(`.step[data-step="${n}"]`).classList.add('active');
+    if(n===9)refreshBaselineDisplays();if(n===10)calculate();window.scrollTo({top:0,behavior:'smooth'});
+  }
+  document.querySelectorAll('.step').forEach(b=>b.addEventListener('click',()=>gotoStep(b.dataset.step)));
+  document.querySelectorAll('.next').forEach(b=>b.addEventListener('click',()=>gotoStep(b.dataset.next)));
+  document.querySelectorAll('.prev').forEach(b=>b.addEventListener('click',()=>gotoStep(b.dataset.prev)));
+
+  function updateBMI(){const h=parseFloat($('heightCm').value),w=parseFloat($('weightKg').value);$('bmi').value=(h&&w)?(w/((h/100)**2)).toFixed(1):'';}
+  function updateGradient(){const p=parseFloat($('proximalPressure').value),d=parseFloat($('distalPressure').value);$('gradient').value=(Number.isFinite(p)&&Number.isFinite(d))?(p-d).toFixed(1)+' mmHg':'';}
+  ['heightCm','weightKg'].forEach(id=>$(id).addEventListener('input',updateBMI));
+  ['proximalPressure','distalPressure'].forEach(id=>$(id).addEventListener('input',updateGradient));
+  $('assessmentDate').valueAsDate=new Date();
+  document.querySelectorAll('input[type=range]').forEach(r=>{const out=document.querySelector(`[data-range-for="${r.id}"]`);const sync=()=>{if(out)out.textContent=r.value;};r.addEventListener('input',sync);sync();});
+
+  const maneuvers=[
+    ['jugular','Gentle jugular compression'],['headRotation','Head rotation'],['supine','Supine position'],['standing','Standing position'],['valsalvaManeuver','Valsalva / strain']
+  ];
+  maneuvers.forEach(([id,label])=>{
+    const row=document.createElement('div');row.className='maneuver-row';row.innerHTML=`
+      <div><label>${label}</label><div class="mini">Structured clinical observation</div></div>
+      <div><label>Performed</label><select id="man-${id}-performed"><option>Not assessed</option><option>Yes</option><option>No</option><option>Historical report only</option></select></div>
+      <div><label>Side</label><select id="man-${id}-side"><option>Not applicable</option><option>Right</option><option>Left</option><option>Bilateral</option></select></div>
+      <div><label>Response</label><select id="man-${id}-response"><option>Not assessed</option><option>Improved</option><option>Worsened</option><option>Unchanged</option><option>Mixed</option></select></div>
+      <div><label>Reproducibility</label><select id="man-${id}-repro"><option>Not assessed</option><option>Reproducible</option><option>Partially reproducible</option><option>Not reproducible</option></select></div>`;
+    $('maneuverTable').appendChild(row);
+  });
+
+  const safetyItems=[
+    ['otoscopy','Otoscopy / ear examination'],['retrotympanic','Retrotympanic vascular lesion'],['audiometry','Audiometry'],['hearingType','Hearing-loss characterization'],
+    ['bruit','Cervical or cranial bruit'],['arterial','Arterial abnormality'],['davf','Dural arteriovenous fistula'],['vascularTumor','Vascular tumor'],
+    ['anemia','Anemia / high-output state'],['thyroid','Thyroid disorder'],['sscd','Superior canal dehiscence / third-window disorder'],['otherCause','Other alternative explanation']
+  ];
+  safetyItems.forEach(([id,label])=>{
+    const item=document.createElement('div');item.className='safety-item';item.innerHTML=`<div><strong>${label}</strong></div><select id="safe-${id}"><option>Not assessed</option><option>Absent / excluded</option><option>Present / identified</option><option>Possible / indeterminate</option><option>Not applicable</option></select>`;$('safetyGrid').appendChild(item);
+  });
+
+  const anatomyDefs=[
+    {id:'sss',name:'Superior sagittal sinus',defaultSide:'Midline'},
+    {id:'straight',name:'Straight sinus / torcular',defaultSide:'Midline'},
+    {id:'rtrans',name:'Right transverse sinus',defaultSide:'Right'},
+    {id:'ltrans',name:'Left transverse sinus',defaultSide:'Left'},
+    {id:'rsig',name:'Right sigmoid sinus',defaultSide:'Right'},
+    {id:'lsig',name:'Left sigmoid sinus',defaultSide:'Left'},
+    {id:'rbulb',name:'Right jugular bulb',defaultSide:'Right'},
+    {id:'lbulb',name:'Left jugular bulb',defaultSide:'Left'},
+    {id:'rijv',name:'Right internal jugular vein',defaultSide:'Right'},
+    {id:'lijv',name:'Left internal jugular vein',defaultSide:'Left'},
+    {id:'occipital',name:'Occipital sinus',defaultSide:'Midline'},
+    {id:'collateral',name:'Collateral / emissary pathways',defaultSide:'Bilateral'}
+  ];
+  const blankAnatomy=d=>({state:'Not assessed',side:d.defaultSide,severity:'Not applicable',morphology:'Not assessed',mechanism:'Not assessed',segment:'Not specified',behavior:'Not assessed',collateral:'Not assessed',notes:''});
+  let anatomyState=Object.fromEntries(anatomyDefs.map(d=>[d.id,blankAnatomy(d)]));
+  let selectedAnatomy='sss';
+
+  function statusClass(state){return state==='Normal'?'normal':state==='Abnormal'?'abnormal':state==='Indeterminate'?'indeterminate':'';}
+  function updateMapAndList(){
+    anatomyDefs.forEach(d=>{
+      const v=$('svg-'+d.id),st=anatomyState[d.id].state;v.classList.remove('status-normal','status-abnormal','status-indeterminate','selected');
+      if(st==='Normal')v.classList.add('status-normal');if(st==='Abnormal')v.classList.add('status-abnormal');if(st==='Indeterminate')v.classList.add('status-indeterminate');if(d.id===selectedAnatomy)v.classList.add('selected');
+      const chip=document.querySelector(`[data-structure-chip="${d.id}"]`);if(chip){chip.classList.toggle('active',d.id===selectedAnatomy);const badge=chip.querySelector('.badge');badge.textContent=st;badge.className='badge '+statusClass(st);}
+    });
+    const selectedDef=anatomyDefs.find(d=>d.id===selectedAnatomy);$('mapHelp').textContent=`Selected: ${selectedDef.name}. Use the editor to update this structure.`;
+  }
+  function loadEditor(){
+    const d=anatomyDefs.find(x=>x.id===selectedAnatomy),s=anatomyState[selectedAnatomy];$('editorStructureName').textContent=d.name;$('editorStatusPill').textContent=s.state;
+    $('anatState').value=s.state;$('anatSide').value=s.side;$('anatSeverity').value=s.severity;$('anatMorphology').value=s.morphology;$('anatMechanism').value=s.mechanism;$('anatSegment').value=s.segment;$('anatBehavior').value=s.behavior;$('anatCollateral').value=s.collateral;$('anatNotes').value=s.notes;
+    updateMapAndList();
+  }
+  function saveEditor(){
+    if($('anatMorphology').value==='Normal caliber'&&$('anatState').value==='Not assessed')$('anatState').value='Normal';
+    if(!['Not assessed','Normal caliber'].includes($('anatMorphology').value)&&$('anatState').value==='Not assessed')$('anatState').value='Abnormal';
+    anatomyState[selectedAnatomy]={state:$('anatState').value,side:$('anatSide').value,severity:$('anatSeverity').value,morphology:$('anatMorphology').value,mechanism:$('anatMechanism').value,segment:$('anatSegment').value,behavior:$('anatBehavior').value,collateral:$('anatCollateral').value,notes:$('anatNotes').value};
+    $('editorStatusPill').textContent=$('anatState').value;updateMapAndList();
+  }
+  anatomyDefs.forEach(d=>{
+    const chip=document.createElement('button');chip.type='button';chip.className='structure-chip';chip.dataset.structureChip=d.id;chip.innerHTML=`<span>${d.name}</span><span class="badge">Not assessed</span>`;chip.addEventListener('click',()=>{saveEditor();selectedAnatomy=d.id;loadEditor();$('anatomyEditor').scrollIntoView({behavior:'smooth',block:'center'});});$('structureList').appendChild(chip);
+    const vessel=$('svg-'+d.id);
+    vessel.setAttribute('role','button');
+    vessel.setAttribute('aria-label',d.name);
+    let lastSelectAt=0;
+    const select=evt=>{
+      const now=Date.now();
+      if(now-lastSelectAt<140) return;
+      lastSelectAt=now;
+      if(evt){evt.preventDefault();evt.stopPropagation();}
+      clickSound();
+      saveEditor();selectedAnatomy=d.id;loadEditor();
+    };
+    vessel.addEventListener('click',select);
+    vessel.addEventListener('mouseup',e=>{if(e.button===0)select(e);});
+    vessel.addEventListener('pointerup',e=>{if(e.pointerType==='mouse' || e.pointerType==='pen' || e.pointerType==='touch')select(e);});
+    vessel.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select(e);}});
+  
+  });
+  ['anatState','anatSide','anatSeverity','anatMorphology','anatMechanism','anatSegment','anatBehavior','anatCollateral','anatNotes'].forEach(id=>$(id).addEventListener(id==='anatNotes'?'input':'change',saveEditor));
+  document.querySelectorAll('[data-quick-anatomy]').forEach(b=>b.addEventListener('click',()=>{
+    const val=b.dataset.quickAnatomy;$('anatState').value=val;
+    if(val==='Normal'){$('anatMorphology').value='Normal caliber';$('anatSeverity').value='Not applicable';$('anatMechanism').value='Not assessed';}
+    if(val==='Abnormal'){if($('anatMorphology').value==='Not assessed')$('anatMorphology').value='Focal stenosis';if($('anatSeverity').value==='Not applicable')$('anatSeverity').value='Indeterminate';}
+    saveEditor();
+  }));
+  loadEditor();
+
+  let followups=[];
+  function refreshBaselineDisplays(){
+    $('baselinePtDisplay').value=$('ptLoudness').value+'/10';$('baselineDistressDisplay').value=$('ptDistress').value+'/10';$('baselineDizzinessDisplay').value=$('dizzinessSeverity').value+'/10';$('baselineEarPressureDisplay').value=$('earPressureSeverity').value+'/10';
+  }
+  function newFollowup(){return{id:crypto.randomUUID?crypto.randomUUID():String(Date.now()+Math.random()),date:'',interval:'',management:'No intervention',intervention:'',ptLoudness:'',ptDistress:'',dizziness:'',earPressure:'',headacheDays:'',globalImprovement:'Not assessed',imagingChange:'Not assessed',gradient:'',adverseEvents:'',recurrence:'Not assessed',notes:''};}
+  function followupDelta(current,baseline){const c=parseFloat(current),b=parseFloat(baseline);if(!Number.isFinite(c)||!Number.isFinite(b))return {text:'Not calculated',cls:'same'};const d=c-b;return {text:d<0?`${Math.abs(d)} point improvement`:d>0?`${d} point worsening`:'No change',cls:d<0?'better':d>0?'worse':'same'};}
+  function renderFollowups(){
+    $('followupContainer').innerHTML='';followups.forEach((f,index)=>{
+      const card=document.createElement('div');card.className='followup-card';card.dataset.followupId=f.id;const delta=followupDelta(f.ptLoudness,$('ptLoudness').value);
+      card.innerHTML=`<div class="followup-head"><div><strong>Follow-up ${index+1}</strong><div class="mini">Longitudinal outcome record</div></div><button class="btn small danger remove-followup" type="button">Remove</button></div>
+      <div class="grid">
+        <div class="col-3"><label>Follow-up date</label><input data-fu="date" type="date" value="${escapeAttr(f.date)}"></div>
+        <div class="col-3"><label>Interval since baseline</label><input data-fu="interval" value="${escapeAttr(f.interval)}" placeholder="e.g., 6 months"></div>
+        <div class="col-3"><label>Management category</label><select data-fu="management">${['No intervention','Medical management','Procedure / intervention','Combined management','Other'].map(x=>`<option${x===f.management?' selected':''}>${x}</option>`).join('')}</select></div>
+        <div class="col-3"><label>Intervention details</label><input data-fu="intervention" value="${escapeAttr(f.intervention)}"></div>
+        <div class="col-3"><label>PT loudness (0–10)</label><input data-fu="ptLoudness" type="number" min="0" max="10" value="${escapeAttr(f.ptLoudness)}"></div>
+        <div class="col-3"><label>PT distress (0–10)</label><input data-fu="ptDistress" type="number" min="0" max="10" value="${escapeAttr(f.ptDistress)}"></div>
+        <div class="col-3"><label>Dizziness (0–10)</label><input data-fu="dizziness" type="number" min="0" max="10" value="${escapeAttr(f.dizziness)}"></div>
+        <div class="col-3"><label>Ear pressure (0–10)</label><input data-fu="earPressure" type="number" min="0" max="10" value="${escapeAttr(f.earPressure)}"></div>
+        <div class="col-3"><label>Headache days/month</label><input data-fu="headacheDays" type="number" min="0" max="31" value="${escapeAttr(f.headacheDays)}"></div>
+        <div class="col-3"><label>Global improvement</label><select data-fu="globalImprovement">${['Not assessed','Complete resolution','Marked improvement','Partial improvement','No change','Worsened'].map(x=>`<option${x===f.globalImprovement?' selected':''}>${x}</option>`).join('')}</select></div>
+        <div class="col-3"><label>Imaging change</label><select data-fu="imagingChange">${['Not assessed','Improved','Stable','Worsened','Post-procedure change','Indeterminate'].map(x=>`<option${x===f.imagingChange?' selected':''}>${x}</option>`).join('')}</select></div>
+        <div class="col-3"><label>Follow-up gradient (mmHg)</label><input data-fu="gradient" type="number" step="0.1" value="${escapeAttr(f.gradient)}"></div>
+        <div class="col-4"><label>Adverse events</label><input data-fu="adverseEvents" value="${escapeAttr(f.adverseEvents)}"></div>
+        <div class="col-4"><label>Recurrence</label><select data-fu="recurrence">${['Not assessed','No recurrence','Recurrence suspected','Recurrence confirmed','Not applicable'].map(x=>`<option${x===f.recurrence?' selected':''}>${x}</option>`).join('')}</select></div>
+        <div class="col-4"><label>PT change from baseline</label><div class="delta ${delta.cls}" data-delta>${delta.text}</div></div>
+        <div class="col-12"><label>Follow-up notes</label><textarea data-fu="notes">${escapeHtml(f.notes)}</textarea></div>
+      </div>`;
+      card.querySelector('.remove-followup').addEventListener('click',()=>{followups=followups.filter(x=>x.id!==f.id);renderFollowups();});
+      card.querySelectorAll('[data-fu]').forEach(el=>el.addEventListener(el.tagName==='SELECT'?'change':'input',()=>{f[el.dataset.fu]=el.value;const d=followupDelta(f.ptLoudness,$('ptLoudness').value);const out=card.querySelector('[data-delta]');out.textContent=d.text;out.className='delta '+d.cls;}));
+      $('followupContainer').appendChild(card);
+    });
+  }
+  $('addFollowupBtn').addEventListener('click',()=>{followups.push(newFollowup());renderFollowups();});
+
+  function escapeHtml(s=''){return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]));}
+  function escapeAttr(s=''){return escapeHtml(s);}
+
+  function selectedSymptoms(){
+    const map={dizziness:'dizziness',vertigo:'episodic vertigo',disequilibrium:'disequilibrium',motionSensitivity:'motion sensitivity',visualMotion:'visual motion sensitivity',positional:'positional symptoms',earPressure:'ear pressure/fullness',hearingFluctuation:'hearing fluctuation',autophony:'autophony',headache:'headache',morningHeadache:'morning-predominant headache',positionalHeadache:'positional headache',valsalva:'Valsalva-associated worsening',retroOrbital:'retro-orbital pressure',neckPressure:'neck pressure',tvo:'transient visual obscurations',diplopia:'diplopia',nausea:'nausea',photophobia:'photophobia',phonophobia:'phonophobia',migraineHistory:'migraine-associated phenotype'};
+    return Object.entries(map).filter(([id])=>$(id).checked).map(([,label])=>label);
+  }
+  function anatomyFindings(){return anatomyDefs.map(d=>({id:d.id,name:d.name,...anatomyState[d.id]}));}
+  function abnormalFindings(){return anatomyFindings().filter(x=>x.state==='Abnormal');}
+  function assessedAnatomyCount(){return anatomyFindings().filter(x=>x.state!=='Not assessed').length;}
+  function maneuverData(){return Object.fromEntries(maneuvers.map(([id,label])=>[id,{label,performed:$(`man-${id}-performed`).value,side:$(`man-${id}-side`).value,response:$(`man-${id}-response`).value,reproducibility:$(`man-${id}-repro`).value}]));}
+  function safetyData(){return Object.fromEntries(safetyItems.map(([id,label])=>[id,{label,status:$(`safe-${id}`).value}]));}
+
+  function getStaticData(){const data={};allStaticControls().forEach(el=>{if(!el.id)return;data[el.id]=el.type==='checkbox'?el.checked:el.value;});return data;}
+  function setStaticData(data){allStaticControls().forEach(el=>{if(!el.id||!(el.id in data))return;if(el.type==='checkbox')el.checked=!!data[el.id];else el.value=data[el.id];});updateBMI();updateGradient();document.querySelectorAll('input[type=range]').forEach(r=>{const o=document.querySelector(`[data-range-for="${r.id}"]`);if(o)o.textContent=r.value;});}
+  function getData(){saveEditor();return{metadata:{appVersion:APP_VERSION,algorithmVersion:ALGORITHM_VERSION,createdAt:window.__createdAt||new Date().toISOString(),modifiedAt:new Date().toISOString()},fields:getStaticData(),maneuvers:maneuverData(),safety:safetyData(),anatomy:anatomyFindings(),followups:followups};}
+  function setData(data){
+    if(data.fields)setStaticData(data.fields);if(data.anatomy){anatomyState=Object.fromEntries(anatomyDefs.map(d=>{const found=data.anatomy.find(x=>x.id===d.id);return[d.id,found?{...blankAnatomy(d),...found}:blankAnatomy(d)];}));}
+    followups=Array.isArray(data.followups)?data.followups:[];window.__createdAt=data.metadata?.createdAt||new Date().toISOString();loadEditor();renderFollowups();refreshBaselineDisplays();
+  }
+  window.__createdAt=new Date().toISOString();
+  $('saveBtn').addEventListener('click',()=>{localStorage.setItem(STORAGE_KEY,JSON.stringify(getData()));$('saveStatus').textContent='Saved '+new Date().toLocaleTimeString();});
+  $('loadBtn').addEventListener('click',()=>{const raw=localStorage.getItem(STORAGE_KEY);if(raw){setData(JSON.parse(raw));$('saveStatus').textContent='Saved data loaded';}else alert('No saved VENOAURIS v2 record was found in this browser.');});
+  $('resetBtn').addEventListener('click',()=>{if(!confirm('Clear all entered VENOAURIS data?'))return;localStorage.removeItem(STORAGE_KEY);location.reload();});
+
+  function calculate(){
+    saveEditor();
+    const abn=abnormalFindings();
+    const stateWeights={Abnormal:1,Indeterminate:.35,Normal:0,'Not assessed':0};
+    const severityWeights={'Not applicable':1,Mild:1,Moderate:1.5,Severe:2,Indeterminate:1.15};
+    const morphologyWeights={'Focal stenosis':1.25,'Long-segment stenosis':1.5,'Aplastic':1.4,'Hypoplastic':1,'Diverticulum':1.05,'Dehiscence':1.05,'High-riding jugular bulb':.8,'Jugular narrowing':1.25,'Collateralization':.8,'Other abnormality':1,'Normal caliber':0,'Not assessed':.5};
+    let raw=0;anatomyFindings().forEach(x=>{raw+=(stateWeights[x.state]||0)*(severityWeights[x.severity]||1)*(morphologyWeights[x.morphology]||1);});
+    const imagingBonus={None:0,Possible:5,Probable:10,Definite:15}[$('imagingEvidence').value]||0;
+    const structural=Math.min(100,Math.round((raw/12)*80+imagingBonus));
+
+    const symptomSide=$('ptSide').value||$('otoSide').value,imagingSide=$('imagingSide').value;
+    let concordance=0;const cParts=[];
+    const add=(points,label)=>{concordance+=points;cParts.push({points,label});};
+    if($('ptPresent').value==='Yes')add(12,'Pulsatile tinnitus present');
+    if($('ptPulseSync').checked)add(10,'Pulse-synchronous quality');
+    const man=maneuverData();const jug=man.jugular;
+    if(jug.response==='Improved'&&(jug.performed==='Yes'||jug.performed==='Historical report only'))add(18,'Improvement with gentle jugular compression');
+    if(['headRotation','supine','standing','valsalvaManeuver'].some(id=>['Improved','Worsened','Mixed'].includes(man[id].response)))add(8,'Dynamic positional or pressure modulation');
+    if($('ptPosition').checked||$('ptExercise').checked||$('ptSupine').checked)add(6,'Symptom modulation by position/exertion');
+    if(symptomSide&&imagingSide&&(symptomSide===imagingSide||symptomSide==='Bilateral'||imagingSide==='Bilateral'))add(20,'Symptom–imaging laterality match');
+    const abnSides=new Set(abn.map(x=>x.side));if(symptomSide&&(abnSides.has(symptomSide)||abnSides.has('Bilateral')))add(16,'Symptom–mapped anatomy laterality match');
+    if(selectedSymptoms().some(x=>['dizziness','episodic vertigo','disequilibrium','motion sensitivity','visual motion sensitivity','ear pressure/fullness'].includes(x)))add(10,'Neurotologic symptom cluster');
+    if($('imagingEvidence').value==='Definite')add(10,'Definite documented venous imaging evidence');
+    concordance=Math.min(100,concordance);
+
+    const hemo=parseInt($('hemoEvidence').value||'0',10),iih=$('iihStatus').value||'Incomplete assessment';
+    const required=['patientCode','assessmentDate','age','gender','ptPresent','imageReview','imagingEvidence','venousDominance','papilledema','iihStatus','alternativeReview'];
+    const filled=required.filter(id=>String($(id)?.value||'').trim()!=='').length;
+    const completeness=Math.round(((filled+(assessedAnatomyCount()>0?1:0))/(required.length+1))*100);
+    const essentialMissing=[];if(!$('ptPresent').value)essentialMissing.push('pulsatile tinnitus status');if(!$('imageReview').value)essentialMissing.push('image review status');if(!$('imagingEvidence').value)essentialMissing.push('overall imaging evidence');if(assessedAnatomyCount()===0)essentialMissing.push('interactive venous anatomy assessment');
+    const symptomPositive=$('ptPresent').value==='Yes'||selectedSymptoms().length>0;
+    let phenotype='Phenotype withheld — essential data missing',explanation=`Essential data missing: ${essentialMissing.join(', ')||'none'}.`;
+    if($('urgentVascularConcern').value==='Concern raised — specialist review required'){
+      phenotype='Safety override — urgent vascular concern documented';
+      explanation='Research phenotyping is withheld pending appropriate specialist evaluation of the documented vascular concern.';
+    } else if(essentialMissing.length===0){
+      if(iih==='Meets documented IIH criteria'&&structural>=30){phenotype='Mixed Venous–IIH Phenotype';explanation='Documented IIH characterization coexists with a meaningful provisional venous structural index.';}
+      else if(iih==='Meets documented IIH criteria'&&structural<30){phenotype='Conventional IIH Phenotype';explanation='Documented IIH criteria are present without a strong venous structural index in the entered data.';}
+      else if(structural>=40&&concordance>=50){phenotype='Venous-Dominant Neurotologic Phenotype';explanation='Mapped venous abnormalities and neurotologic symptoms show provisional structural, dynamic, and/or lateral concordance.';}
+      else if(structural>=30&&concordance<40){phenotype='Structural Venous Finding Without Clear Symptom Concordance';explanation='A structural venous pattern is documented, but symptom–anatomy agreement is limited or incomplete.';}
+      else if(structural<30&&symptomPositive){phenotype='Symptom-Positive but Imaging-Inconclusive Phenotype';explanation='Relevant symptoms are present, but current structural venous evidence is limited or inconclusive.';}
+      else{phenotype='Indeterminate Research Phenotype';explanation='Entered data do not support a more specific research phenotype.';}
+    }
+
+    $('structuralValue').textContent=structural+'/100';$('structuralBar').style.width=structural+'%';$('structuralText').textContent=structural>=70?'High documented index':structural>=40?'Moderate documented index':structural>0?'Limited documented index':'No documented burden';
+    $('concordanceValue').textContent=concordance+'/100';$('concordanceBar').style.width=concordance+'%';$('concordanceText').textContent=concordance>=70?'Strong provisional concordance':concordance>=40?'Partial concordance':'Not established';
+    $('hemoValue').textContent=hemo+'/4';$('hemoBar').style.width=(hemo*25)+'%';$('hemoText').textContent=$('hemoEvidence').selectedOptions[0].text;
+    $('iihValue').textContent=iih.includes('Meets')?'Documented':iih.includes('Does not')?'Not met':'Review';$('iihText').textContent=iih;
+    $('completeValue').textContent=completeness+'%';$('completeBar').style.width=completeness+'%';$('completeText').textContent=completeness>=80?'Good':completeness>=50?'Moderate':'Limited';
+    $('phenotype').textContent=phenotype;$('phenotypeExplanation').textContent=explanation;
+
+    const structuralContrib=abn.map(x=>`${x.name}: ${x.morphology}, ${x.severity}, ${x.side}`);
+    $('contributors').innerHTML=`<div class="contrib"><strong>Structural contributors</strong><br>${structuralContrib.length?structuralContrib.map(escapeHtml).join('<br>'):'No abnormal mapped structures.'}</div><div class="contrib"><strong>Concordance contributors</strong><br>${cParts.length?cParts.map(x=>`+${x.points}: ${escapeHtml(x.label)}`).join('<br>'):'No concordance contributors identified.'}</div>`;
+
+    const symptoms=selectedSymptoms();
+    const altPositive=Object.values(safetyData()).filter(x=>x.status==='Present / identified').map(x=>x.label);
+    const followupLines=followups.length?followups.map((f,i)=>{const d=followupDelta(f.ptLoudness,$('ptLoudness').value);return`Follow-up ${i+1}: ${f.date||'Date not entered'}; ${f.management}; global change: ${f.globalImprovement}; PT loudness: ${f.ptLoudness||'NA'}/10 (${d.text}); imaging: ${f.imagingChange}; recurrence: ${f.recurrence}.`;}).join('\n'):'No follow-up visits entered.';
+    const report=`VENOAURIS — Dural Venous Outflow Neurotology Research & Longitudinal Assessment System\nDevelopers: Mamikoglu & Mengu (2026)\nPlatform v${APP_VERSION} | Research Algorithm v${ALGORITHM_VERSION}\n\nPATIENT / STUDY PROFILE\nPatient code: ${$('patientCode').value||'Not entered'}\nAssessment date: ${$('assessmentDate').value||'Not entered'}\nStudy site / visit: ${$('studySite').value||'Not entered'} / ${$('visitNumber').value||'Not entered'}\nClinician/researcher: ${$('clinician').value||'Not entered'}\nAge / Gender: ${$('age').value||'Not entered'} / ${$('gender').value||'Not entered'}\nBMI: ${$('bmi').value||'Not available'}\nMedication status: ${$('medicationStatus').value||'Not entered'}${$('medications').value?` — ${$('medications').value}`:''}\n\nSYMPTOM PHENOTYPE AND IMPACT\nPulsatile tinnitus: ${$('ptPresent').value||'Not entered'}${$('ptSide').value?` (${ $('ptSide').value })`:''}${$('ptPattern').value?`, ${$('ptPattern').value.toLowerCase()}`:''}\nPT loudness / distress: ${$('ptLoudness').value}/10 / ${$('ptDistress').value}/10\nDizziness / ear pressure severity: ${$('dizzinessSeverity').value}/10 / ${$('earPressureSeverity').value}/10\nDaily-life / work interference: ${$('lifeInterference').value}/10 / ${$('workInterference').value}/10\nQuestionnaire totals: tinnitus ${$('tinnitusQuestionnaireScore').value||'NA'}; DHI ${$('dhiScore').value||'NA'}\nDocumented symptoms: ${symptoms.length?symptoms.join(', '):'None selected'}\nPrimary symptom side: ${$('otoSide').value||'Unknown'}\n\nDYNAMIC MANEUVERS\n${Object.values(man).map(x=>`${x.label}: ${x.performed}; ${x.side}; response ${x.response}; ${x.reproducibility}`).join('\n')}\n\nALTERNATIVE CAUSES / SAFETY\nOverall review: ${$('alternativeReview').value||'Not entered'}\nUrgent vascular concern: ${$('urgentVascularConcern').value||'Not entered'}\nPositive competing findings: ${altPositive.length?altPositive.join(', '):'None documented'}\nPrimary competing explanation: ${$('competingExplanation').value||'None entered'}\n\nVENOUS ANATOMY\nVenous dominance: ${$('venousDominance').value||'Not entered'}\nAssessed structures: ${assessedAnatomyCount()}/${anatomyDefs.length}\nAbnormal findings: ${abn.length?abn.map(x=>`${x.name}: ${x.morphology}; mechanism ${x.mechanism}; ${x.severity}; ${x.side}; ${x.behavior}`).join('; '):'No abnormal structure selected'}\nGlobal venous notes: ${$('venousNotes').value||'None'}\n\nIMAGING\nOverall venous evidence: ${$('imagingEvidence').value?$('imagingEvidence').selectedOptions[0].text:'Not entered'}\nImage review status: ${$('imageReview').value||'Not entered'}\nPrimary side / mechanism: ${$('imagingSide').value||'Unknown'} / ${$('primaryMechanism').value||'Not entered'}\nReported stenosis: ${$('stenosisPercent').value?$('stenosisPercent').value+'%':'Not available'}\nRadiology wording: ${$('radiologyWording').value||'Not entered'}\nClinician interpretation: ${$('clinicianImagingInterpretation').value||'Not entered'}\n\nHEMODYNAMICS\nManometry: ${$('manometry').value||'Not entered'}\nTrans-stenotic gradient: ${$('gradient').value||'Not available'}\nEvidence grade: ${$('hemoEvidence').selectedOptions[0].text}\nNotes: ${$('hemoNotes').value||'None'}\n\nIIH / OPHTHALMOLOGY\nPapilledema / grade: ${$('papilledema').value||'Not entered'} / ${$('papilledemaGrade').value||'NA'}\nOCT RNFL: ${$('octRnfl').value||'Not entered'}; visual field: ${$('visualField').value||'Not entered'}\nLumbar puncture / opening pressure: ${$('lpPerformed').value||'Not entered'} / ${$('openingPressure').value?$('openingPressure').value+' cm H₂O':'NA'}\nClinician-documented IIH status: ${iih}\n\nEXPLORATORY GLYMPHATIC / LYMPHATIC RESEARCH\n${$('researchNotes').value||'No notes entered'}\n\nLONGITUDINAL FOLLOW-UP\n${followupLines}\n\nINTEGRATIVE RESEARCH SUMMARY\nProvisional Venous Structural Index: ${structural}/100\nProvisional Symptom–Anatomy Concordance Index: ${concordance}/100\nHemodynamic Evidence Grade: ${hemo}/4\nData Completeness: ${completeness}%\nResearch phenotype: ${phenotype}\nInterpretation: ${explanation}\n\nDISCLAIMER\nThese are non-validated research indices, not disease probabilities. This output does not diagnose IIH or dural venous outflow disease, exclude dangerous alternative causes, or determine treatment eligibility. Clinical, radiologic, neuro-ophthalmologic, and hemodynamic correlation is required.`;
+    $('report').textContent=report;
+    return{structural,concordance,hemo,completeness,phenotype,explanation,cParts};
+  }
+
+  function flattenForCsv(){
+    const calc=calculate(),data=getData(),flat={app_version:APP_VERSION,algorithm_version:ALGORITHM_VERSION,created_at:data.metadata.createdAt,modified_at:data.metadata.modifiedAt,...data.fields,provisional_structural_index:calc.structural,provisional_concordance_index:calc.concordance,hemodynamic_grade:calc.hemo,data_completeness_percent:calc.completeness,research_phenotype:calc.phenotype};
+    Object.entries(data.maneuvers).forEach(([id,x])=>Object.entries(x).forEach(([k,v])=>{if(k!=='label')flat[`maneuver_${id}_${k}`]=v;}));
+    Object.entries(data.safety).forEach(([id,x])=>flat[`safety_${id}`]=x.status);
+    data.anatomy.forEach(x=>{['state','side','severity','morphology','mechanism','segment','behavior','collateral','notes'].forEach(k=>flat[`anatomy_${x.id}_${k}`]=x[k]);});
+    data.followups.forEach((f,i)=>Object.entries(f).forEach(([k,v])=>{if(k!=='id')flat[`followup_${i+1}_${k}`]=v;}));
+    return flat;
+  }
+  function csvEscape(v){return '"'+String(v??'').replaceAll('"','""')+'"';}
+  function download(name,content,type){const blob=new Blob([content],{type});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+  $('recalculateBtn').addEventListener('click',calculate);
+  $('copyBtn').addEventListener('click',async()=>{calculate();try{await navigator.clipboard.writeText($('report').textContent);$('copyBtn').textContent='Copied';setTimeout(()=>$('copyBtn').textContent='Copy Text',1200);}catch(_e){alert('Clipboard access was not available. Select and copy the report manually.');}});
+  $('printBtn').addEventListener('click',()=>{calculate();window.print();});
+  $('shareBtn').addEventListener('click',async()=>{calculate();if(navigator.share){try{await navigator.share({title:'VENOAURIS Report',text:$('report').textContent});}catch(_e){}}else alert('Native sharing is not supported in this browser.');});
+  $('emailBtn').addEventListener('click',()=>{calculate();location.href='mailto:?subject='+encodeURIComponent('VENOAURIS Research Report')+'&body='+encodeURIComponent($('report').textContent);});
+  $('smsBtn').addEventListener('click',()=>{calculate();location.href='sms:?&body='+encodeURIComponent($('report').textContent);});
+  $('whatsappBtn').addEventListener('click',()=>{calculate();window.open('https://wa.me/?text='+encodeURIComponent($('report').textContent),'_blank','noopener');});
+  $('jsonBtn').addEventListener('click',()=>{calculate();download('VENOAURIS_v2_'+($('patientCode').value||'record')+'.json',JSON.stringify(getData(),null,2),'application/json');});
+  $('csvBtn').addEventListener('click',()=>{const flat=flattenForCsv(),headers=Object.keys(flat),csv=headers.map(csvEscape).join(',')+'\n'+headers.map(h=>csvEscape(flat[h])).join(',');download('VENOAURIS_v2_'+($('patientCode').value||'record')+'_analysis.csv',csv,'text/csv;charset=utf-8');});
+  $('dictionaryBtn').addEventListener('click',()=>{
+    const flat=flattenForCsv(),rows=[['variable_name','description','data_type','allowed_values_or_notes']];
+    Object.keys(flat).forEach(k=>{let desc=k.replaceAll('_',' ');let type=typeof flat[k];let notes='Free text or recorded value';if(k.startsWith('anatomy_'))notes='Structure-level venous anatomy variable';if(k.startsWith('maneuver_'))notes='Structured dynamic maneuver variable';if(k.startsWith('safety_'))notes='Alternative-cause / safety review variable';if(k.startsWith('followup_'))notes='Longitudinal follow-up variable';rows.push([k,desc,type,notes]);});
+    download('VENOAURIS_v2_data_dictionary.csv',rows.map(r=>r.map(csvEscape).join(',')).join('\n'),'text/csv;charset=utf-8');
+  });
+
+  renderFollowups();refreshBaselineDisplays();calculate();
+})();
+</script>
+</body>
+</html>
